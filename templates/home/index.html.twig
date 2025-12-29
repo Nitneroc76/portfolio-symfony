@@ -1,0 +1,349 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+{# Navbar #}
+<nav>
+  <ul>
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#motivations">Motivations</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="navbar-content">
+    Version :
+    <a href="https://crequier.fr" class="navbar-link" target="_blank"> Angular</a>
+      - 
+    <a href="https://symfony.crequier.fr" class="navbar-link-actif" target="_blank"><b> Symfony</b></a>
+      - 
+    <a href="https://portfolio-kotlin.onrender.com/" class="navbar-link" target="_blank"> Kotlin/Spring Boot</a> 
+  </div>
+</nav>
+
+{# Hero Section #}
+<section id="accueil" class="hero">
+  <div class="hero-content">
+    <div class="profile-image-container">
+      <img src="{{ asset('images/profile.jpg') }}" alt="Corentin Requier" class="profile-image">
+    </div>
+    <h1>Corentin REQUIER</h1>
+    <p class="subtitle">Titulaire d'une Licence Informatique et passionné par le multimédia et le web, j'ai acquis au fil de mes expériences une solide expertise en conception et maintenance de sites et de logiciels. Ces projets m'ont permis de renforcer mes compétences en analyse, en résolution de problèmes et en travail collaboratif selon la méthodologie agile. Je souhaite aujourd'hui poursuivre dans la création d'applications innovantes et diversifiées.</p>
+    <a href="#contact" class="btn">Me contacter</a>
+  </div>
+</section>
+
+{# Parcours Section #}
+<section id="parcours">
+  <h2>Mon Parcours</h2>
+  
+  <div class="cv-grid">
+    {# Expériences #}
+    <div class="cv-card">
+      <h3>💼 Expériences Professionnelles</h3>
+      <div class="timeline-item">
+        <h4>Ingénieur Consultant logiciels</h4>
+        <p class="date">Déc 2016 - Jan 2022 | CAPGEMINI (Enedis/SNCF/Eco-conception)</p>
+        <p>• Participation aux chantiers technique et aux évolutions du socle technique du projet</p>
+        <p>• Conception et Rédaction des spécifications techniques des briques fonctionnelles</p>
+        <p>• Planification et suivi des développements</p>
+        <p>• Animation et mise en place des différentes cérémonies Agile (Daily, Retro, Chiffrage, Demo, PI Planning ...)</p>
+        <p>• Conception et intégrations des nouvelles versions applicatives</p>
+        <p>• Surveillance de bonne mise en production de nos versions </p>
+        <p>• Mise en place et automatisation d'un outil de tests fonctionnels (Fitness)</p>
+        <p>• Participation à la gestion des incidents de production avec la gestion de ticket (MCO)</p>
+        <p>• Maintien technique de nos services webMethods 9.7 (comprenant processus métier et tache)</p>
+        <p>• Transition en Agile SAFE ( plus de 15 PI plannings dont le premier)</p>
+        <p>• Assurer la montée en compétence des nouveaux arrivants sur le projet (turn over important dans le projet)</p>
+        <p>• Utilisation de l'outil Jenkins afin d'automatiser l'intégration continue de l'application</p>
+        <p>• Création d'une application Angular/Java </p>
+        <p>• Création d'un outil d'évaluation d'éco-conception sur une application J2E</p>
+      </div>
+      <div class="timeline-item">
+        <h4>Stage Développeur PHP/SQL</h4>
+        <p class="date">Avril - Juin 2015 | Auxitec Le Havre</p>
+        <p>• Amélioration d'une base de données SQL complexe</p>
+        <p>• Modification des appels dans l'application PHP</p>
+      </div>
+      <div class="timeline-item">
+        <h4>Stage Développeur JSP</h4>
+        <p class="date">Avril - Juin 2014 | HAROPA</p>
+        <p>• Création d'une plate-forme logicielle JSP</p>
+      </div>
+    </div>
+
+    {# Formations #}
+    <div class="cv-card">
+      <h3>🎓 Formations</h3>
+      <div class="timeline-item">
+        <h4>LIVE « L'Institut des Vocations pour L'Emploi »</h4>
+        <p class="date">Sept 2025 - Présent | Live</p>
+        <p>Formation continue pour l'emploi</p>
+      </div>
+      <div class="timeline-item">
+        <h4>POEI « Développement orienté Objet J2E »</h4>
+        <p class="date">Octobre 2016 | Aston - Capgemini</p>
+        <p>Spécialisation en développement J2E</p>
+      </div>
+      <div class="timeline-item">
+        <h4>Licence Informatique 3ème année</h4>
+        <p class="date">Février 2016 | Université du Havre</p>
+        <p>Licence en informatique</p>
+      </div>
+      <div class="timeline-item">
+        <h4>DUT Informatique</h4>
+        <p class="date">Juin 2014 | Université du Havre</p>
+        <p>Diplôme universitaire de technologie</p>
+      </div>
+      <div class="timeline-item">
+        <h4>BAC Série S, Formation SVT Option Math</h4>
+        <p class="date">Juin 2012 | Lycée Robert Schuman</p>
+        <p>Baccalauréat scientifique</p>
+      </div>
+    </div>
+
+    {# Compétences Techniques #}
+    <div class="cv-card full-width">
+      <h3>Compétences Techniques</h3>
+      
+      <div class="skills-category">
+        <h4 class="category-title">Langages</h4>
+        <div class="skills-grid">
+          <div class="skill-tag">Java - J2E</div>
+          <div class="skill-tag">Kotlin</div>
+          <div class="skill-tag">C#</div>
+          <div class="skill-tag">PHP</div>
+          <div class="skill-tag">HTML</div>
+          <div class="skill-tag">JSP</div>
+          <div class="skill-tag">JavaScript</div>
+          <div class="skill-tag">TypeScript</div>
+          <div class="skill-tag">CSS / SCSS</div>
+          <div class="skill-tag">SQL</div>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <h4 class="category-title">Frameworks / Librairies</h4>
+        <div class="skills-grid">
+          <div class="skill-tag">.NET</div>
+          <div class="skill-tag">Angular</div>
+          <div class="skill-tag">React</div>
+          <div class="skill-tag">Spring MVC</div>
+          <div class="skill-tag">Symfony</div>
+          <div class="skill-tag">Node.js</div>
+          <div class="skill-tag">jQuery</div>
+          <div class="skill-tag">WPF</div>
+          <div class="skill-tag">Unity</div>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <h4 class="category-title">Bases de données</h4>
+        <div class="skills-grid">
+          <div class="skill-tag">MySQL</div>
+          <div class="skill-tag">PostgreSQL</div>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <h4 class="category-title">Méthodologies & Outils</h4>
+        <div class="skills-grid">
+          <div class="skill-tag">Agile/Scrum</div>
+          <div class="skill-tag">MVC</div>
+          <div class="skill-tag">TDD</div>
+          <div class="skill-tag">Git/GitHub</div>
+          <div class="skill-tag">Docker</div>
+          <div class="skill-tag">WebMethod</div>
+          <div class="skill-tag">FitNesse Tests</div>
+          <div class="skill-tag">REST API</div>
+          <div class="skill-tag">JWT</div>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <h4 class="category-title">Autres</h4>
+        <div class="skills-grid">
+          <div class="skill-tag">Éco-conception logicielle</div>
+          <div class="skill-tag">Développement Android</div>
+          <div class="skill-tag">Conception de jeux Unity</div>
+          <div class="skill-tag">Base de données</div>
+        </div>
+      </div>
+    </div>
+
+    {# Savoir-être #}
+    <div class="cv-card full-width">
+      <h3>Savoir-être</h3>
+      <div class="skills-grid">
+        <div class="skill-tag soft">Rigueur et sens du détail</div>
+        <div class="skill-tag soft">Autonomie</div>
+        <div class="skill-tag soft">Esprit d'analyse et de synthèse</div>
+        <div class="skill-tag soft">Esprit d'équipe</div>
+        <div class="skill-tag soft">Bonne communication</div>
+        <div class="skill-tag soft">Adaptabilité</div>
+        <div class="skill-tag soft">Gestion du temps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Motivations Section #}
+<section id="motivations">
+  <h2>Mes Motivations</h2>
+  <div class="motivation-content">
+    <p><strong>Madame, Monsieur,</strong></p>
+    
+    <p class="paragraph">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Passionné par le multimédia et le web, et en recherche d'une opportunité de collaborer en
+      Normandie, je suis vivement intéressé par un poste de Développeur – Consultant Logiciel au sein
+      de votre entreprise. Fort de mes <strong style="color: #e2e8f0;">5 ans d'expérience</strong> 
+      en tant qu'<strong style="color: #e2e8f0;">Ingénieur Consultant Logiciel</strong> chez <strong style="color: #e2e8f0;">Capgemini</strong>, je suis conscient des exigences du poste 
+      et disposé à effectuer une immersion afin de vous démontrer concrètement mes compétences et 
+      ma capacité d'adaptation.
+    </p>
+    
+    <p class="paragraph">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Diplômé d'une licence en informatique, j'ai établi une bonne maîtrise de plusieurs langages de
+      programmation ainsi que de bonnes compétences dans la gestion des systèmes d'information. À la
+      suite de l'obtention de ce diplôme, afin d'affiner ces connaissances, j'ai pu participer à une POEI dans
+      le but d'intégrer Capgemini Lille pour un poste d'Ingénieur Consultant Logiciel en <strong style="color: #e2e8f0;">J2E</strong>.
+    </p>
+    
+    <p class="paragraph">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Dès mon arrivée, j'ai intégré le projet Portail de Raccordement pour le <strong style="color: #e2e8f0;">client ENEDIS</strong>, au
+      sein d'une TMA, utilisant les technologies tel que <strong style="color: #e2e8f0;">J2E, MVC Spring, HTML, JSP, CSS et
+      JavaScript</strong>. Je suis intervenu sur l'application composée de plusieurs briques : un portail internet
+      permettant aux clients de déposer et suivre leurs demandes de raccordement, un portail intranet pour
+      le traitement par les agents, ainsi qu'une brique technique <strong style="color: #e2e8f0;">webMethod</strong> exposant des services métiers
+      aux portails. Par la suite, lors d'une mission pour le <strong style="color: #e2e8f0;">client SNCF</strong>, j'ai apporté mes connaissances en
+      méthodologie Agile tout en renforçant mes compétences techniques en <strong style="color: #e2e8f0;">Java</strong> et <strong style="color: #e2e8f0;">Angular</strong>.
+    </p>
+    
+    <p class="paragraph">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Lors de ces missions j'ai eu l'opportunité de participer à une multitude de missions ainsi que
+      de rôles tel que : participer aux chantiers techniques et aux évolutions du socle technique du projet,
+      planifier et suivre des développements, concevoir et développer des versions applicatives, participer
+      à la gestion des incidents de production (<strong style="color: #e2e8f0;">MCO</strong>), participer à la montée en compétences des nouveaux
+      arrivants sur le projet Enedis, participer à la transition en <strong style="color: #e2e8f0;">Agile SAFE</strong> ainsi qu'à l'animation et la
+      mise en place des différentes cérémonies Agile (Daily, Retro, Chiffrage, Demo, PI Planning ...).
+    </p>
+    
+    <p class="paragraph">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      En parallèle de mon expérience professionnelle, je m'<strong style="color: #e2e8f0;">autoforme</strong> régulièrement afin de rester
+      à la pointe des technologies actuelles. J'ai ainsi réalisé plusieurs portfolios mettant en pratique des
+      frameworks et langages tels que <strong style="color: #e2e8f0;">PHP/Symfony, Angular et React</strong>. Cette démarche me permet de
+      consolider mes compétences et d'explorer des architectures variées. De plus, je développe un <strong style="color: #e2e8f0;">jeu
+      vidéo</strong> en <strong style="color: #e2e8f0;">C#</strong> avec Unity, intégrant une <strong style="color: #e2e8f0;">API Rest</strong> et une base de données complexe <strong style="color: #e2e8f0;">SQL</strong>. Ce projet
+      est présenté sur mon CV et portfolio. Ces initiatives personnelles témoignent de ma curiosité, de mon
+      autonomie et de mon engagement à progresser continuellement dans le domaine du développement.
+    </p>
+    
+    <p class="paragraph">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Avec motivation et rigueur, je désire mettre à profit mes compétences au sein de votre
+      entreprise dont je partage entièrement les principes d'expertise et d'intégration. Je reste disponible
+      pour toute discussion ou complément d'informations.
+    </p>
+    
+    <p class="paragraph">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Dans l'attente de votre retour, je vous adresse, Madame, Monsieur, mes respectueuses
+      salutations.
+    </p>
+    
+    <p class="signature"><strong>REQUIER Corentin</strong></p>
+  </div>
+</section>
+
+{# Projets Section #}
+<section id="projets">
+  <h2>Mes Projets</h2>
+  <div class="projects-grid">
+    {% for project in projects %}
+    <div class="project-card">
+      <div class="project-card-content">
+        <div class="project-image-container">
+          <img src="{{ asset(project.image) }}" alt="{{ project.title }}" class="project-image">
+        </div>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.shortDescription }}</p>
+      </div>
+      
+        <div class="project-link-container">
+            <a href="{{ path('app_project_detail', {id: project.id}) }}" class="project-link">
+                En savoir plus →
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# Contact Section #}
+<section id="contact">
+  <h2>Me Contacter</h2>
+  
+  {% for message in app.flashes('success') %}
+    <div class="alert alert-success">
+      {{ message }}
+    </div>
+  {% endfor %}
+  
+  <div class="contact-container">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div>
+          <strong>Email</strong>
+          <p>requier.corentin@gmail.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <strong>Téléphone</strong>
+          <p>06 18 33 60 07</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <strong>Localisation</strong>
+          <p>76600 Le Havre</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <strong>LinkedIn</strong>
+          <p>linkedin.com/in/corentin-requier</p>
+        </div>
+      </div>
+    </div>
+
+    {{ form_start(contactForm, {'attr': {'class': 'contact-form'}}) }}
+      <div class="form-group">
+        {{ form_label(contactForm.name) }}
+        {{ form_widget(contactForm.name) }}
+        {{ form_errors(contactForm.name) }}
+      </div>
+      <div class="form-group">
+        {{ form_label(contactForm.email) }}
+        {{ form_widget(contactForm.email) }}
+        {{ form_errors(contactForm.email) }}
+      </div>
+      <div class="form-group">
+        {{ form_label(contactForm.message) }}
+        {{ form_widget(contactForm.message) }}
+        {{ form_errors(contactForm.message) }}
+      </div>
+      {{ form_widget(contactForm.submit) }}
+    {{ form_end(contactForm) }}
+  </div>
+</section>
+
+{# Footer #}
+<footer>
+  <p>&copy; 2025 Corentin Requier - Développeur Logiciel. Tous droits réservés.</p>
+</footer>
+{% endblock %}

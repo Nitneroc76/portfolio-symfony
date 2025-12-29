@@ -1,0 +1,129 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ project.title }} - Corentin REQUIER{% endblock %}
+
+{% block body %}
+{# Navbar #}
+<nav>
+  <ul>
+    <li><a href="{{ path('app_home') }}#accueil">Accueil</a></li>
+    <li><a href="{{ path('app_home') }}#parcours">Parcours</a></li>
+    <li><a href="{{ path('app_home') }}#motivations">Motivations</a></li>
+    <li><a href="{{ path('app_home') }}#projets">Projets</a></li>
+    <li><a href="{{ path('app_home') }}#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="project-detail">
+  <div class="container-detail">
+    {# Bouton retour #}
+    <a href="{{ path('app_home') }}#projets" class="back-btn">← Retour aux projets</a>
+    
+    {# Titre #}
+    <h1 class="project-title">{{ project.title }}</h1>
+
+    
+    {# Technologies #}
+    {% if project.technologies|length > 0 %}
+    <div class="tech-tags">
+      {% for tech in project.technologies %}
+      <span class="tech-tag">{{ tech }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    
+    {# Carrousel d'images #}
+    {% if project.carouselImages|length > 0 %}
+    <div class="carousel">
+      <div class="carousel-container">
+        {% for image in project.carouselImages %}
+        <div class="carousel-slide {{ loop.first ? 'active' : '' }}" data-index="{{ loop.index0 }}">
+          <img src="{{ asset(image) }}" alt="{{ project.title }} - Image {{ loop.index }}" onerror="this.src='{{ asset('images/placeholder.png') }}'">
+        </div>
+        {% endfor %}
+      </div>
+      
+      {% if project.carouselImages|length > 1 %}
+      <button class="carousel-btn prev" onclick="changeSlide(-1)">‹</button>
+      <button class="carousel-btn next" onclick="changeSlide(1)">›</button>
+      
+      <div class="carousel-dots">
+        {% for image in project.carouselImages %}
+        <span class="dot {{ loop.first ? 'active' : '' }}" onclick="currentSlide({{ loop.index0 }})"></span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+    
+    {# Description complète #}
+    <div class="full-description">
+      {{ project.fullDescription|raw }}
+    </div>
+    
+    <!-- Liens vers les ressources -->
+    {% if project.externalLink or project.githubLink or project.downloadLink %}
+    <section class="project-access-section">
+        <h2>🔗 Accéder au projet</h2>
+        <div class="project-access-buttons">
+            {% if project.externalLink %}
+            <a href="{{ project.externalLink }}" target="_blank" class="access-btn external-btn">
+                🌐 Visiter le site
+            </a>
+            {% endif %}
+
+            {% if project.githubLink %}
+            <a href="{{ project.githubLink }}" target="_blank" class="access-btn github-btn">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+                Voir le code source
+            </a>
+            {% endif %}
+
+            {% if project.downloadLink %}
+            <a href="{{ project.downloadLink }}" download class="access-btn download-btn">
+                💾 Télécharger l'application
+            </a>
+            {% endif %}
+        </div>
+        </section>
+    {% endif %}
+  </div>
+</section>
+
+{# Footer #}
+<footer>
+  <p>&copy; 2025 Corentin Requier - Développeur Logiciel. Tous droits réservés.</p>
+</footer>
+
+{# Script du carrousel #}
+<script>
+let currentSlideIndex = 0;
+
+function changeSlide(n) {
+  showSlide(currentSlideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlide(currentSlideIndex = n);
+}
+
+function showSlide(n) {
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.dot');
+  
+  if (n >= slides.length) currentSlideIndex = 0;
+  if (n < 0) currentSlideIndex = slides.length - 1;
+  
+  slides.forEach(slide => slide.classList.remove('active'));
+  dots.forEach(dot => dot.classList.remove('active'));
+  
+  slides[currentSlideIndex].classList.add('active');
+  dots[currentSlideIndex].classList.add('active');
+}
+
+// Auto-play (optionnel)
+// setInterval(() => changeSlide(1), 5000);
+</script>
+{% endblock %}
